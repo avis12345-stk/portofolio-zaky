@@ -1,67 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Playfair Display", serif;
+  --font-serif: "Playfair Display", serif;
   --font-display: "Cinzel", serif;
-  --font-mono: "JetBrains Mono", monospace;
 
   --color-parchment: #F5E6C8;
-  --color-ink: #1A1A1A;
   --color-sepia: #4B2E1E;
   --color-gold: #C6A75E;
-  --color-academic-green: #1F3A2E;
-  --color-academic-navy: #1B263B;
-  
-  --color-dark-bg: #121212;
-  --color-dark-parchment: #2A241E;
+  --color-navy: #1B263B;
 }
 
 @layer base {
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Cinzel:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Cinzel:wght@400;500;600;700;800;900&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
 
   body {
-    @apply font-serif bg-parchment text-ink transition-colors duration-500;
+    @apply font-serif bg-parchment text-sepia antialiased;
   }
 
-  .dark body {
-    @apply bg-dark-bg text-parchment;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-wider;
+  h1, h2, h3 {
+    @apply font-display tracking-wide;
   }
 }
 
-@layer utilities {
-  .parchment-texture {
-    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
-    background-blend-mode: multiply;
+@layer components {
+  .section-title {
+    @apply text-3xl font-display mb-8 text-center uppercase tracking-widest border-b border-gold/30 pb-4 inline-block mx-auto;
   }
 
-  .dark .parchment-texture {
-    background-blend-mode: overlay;
+  .card {
+    @apply bg-white/50 border border-gold/20 p-6 rounded-sm shadow-sm hover:shadow-md transition-shadow;
   }
 
-  .vintage-border {
-    border: 1px solid theme('colors.gold');
-    position: relative;
+  .btn-primary {
+    @apply px-8 py-3 bg-sepia text-parchment font-display uppercase tracking-widest text-sm hover:bg-navy transition-colors inline-block;
   }
 
-  .vintage-border::before {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    right: 4px;
-    bottom: 4px;
-    border: 1px solid theme('colors.gold');
-    opacity: 0.5;
-    pointer-events: none;
+  .progress-bar-bg {
+    @apply h-2 bg-sepia/10 w-full rounded-full overflow-hidden;
   }
 
-  .sketch-line {
-    stroke-dasharray: 5, 5;
-    stroke: theme('colors.gold');
-    stroke-width: 1;
+  .progress-bar-fill {
+    @apply h-full bg-gold;
   }
 }
